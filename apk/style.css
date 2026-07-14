@@ -1,0 +1,109 @@
+/* General Reset */
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f0f4f8; color: #333; }
+
+/* GSAP Loading Screen Styles */
+#animation-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0b132b, #1c2541, #3a506b);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow: hidden;
+}
+.logo-wrapper { text-align: center; margin-bottom: 30px; }
+.animate-text {
+    font-size: 42pt;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0;
+    opacity: 0; /* Handled by GSAP */
+}
+.animate-subtext {
+    font-size: 14pt;
+    color: #48cae4;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin: 10px 0 0 0;
+    opacity: 0; /* Handled by GSAP */
+}
+.loading-bar-container { width: 250px; height: 4px; background-color: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; opacity: 0; }
+.loading-bar { width: 0%; height: 100%; background-color: #48cae4; box-shadow: 0 0 10px #48cae4; }
+
+/* Main App Layout */
+.app-container { max-width: 900px; margin: 30px auto; padding: 15px; visibility: hidden; /* Turned visible via GSAP */ }
+.invoice-box { background: #ffffff; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); padding: 40px; border-top: 8px solid #0056b3; }
+
+/* Header & Typography */
+.header-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+.header-table td { border: none; padding: 0; vertical-align: top; }
+.shop-title { font-size: 24pt; font-weight: bold; color: #0056b3; margin: 0; text-transform: uppercase; }
+.shop-subtitle { font-size: 10pt; color: #666; margin: 5px 0 0 0; line-height: 1.5; }
+.invoice-label { font-size: 26pt; font-weight: 300; color: #555; text-align: right; text-transform: uppercase; }
+
+/* Form Fields Grid */
+.details-grid { margin-bottom: 25px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; }
+.section-title { font-size: 11pt; font-weight: bold; color: #334155; margin-top: 0; margin-bottom: 15px; border-bottom: 2px solid #cbd5e1; padding-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-table { width: 100%; border-collapse: collapse; }
+.form-table td { border: none; padding: 8px; vertical-align: middle; }
+.form-table label { font-weight: 600; color: #475569; font-size: 9.5pt; }
+
+/* Inputs Custom Style */
+.input-field { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 10pt; transition: border-color 0.2s; background-color: #fff; color: #333; }
+.input-field:focus { border-color: #0056b3; outline: none; box-shadow: 0 0 0 3px rgba(0,86,179,0.1); }
+select.input-field { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%23475569' d='M0 0l5 5 5-5z'/></svg>"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 30px; }
+
+/* Items Table CSS */
+.items-table { width: 100%; border-collapse: collapse; margin-top: 25px; margin-bottom: 15px; }
+.items-table th { background-color: #0056b3; color: white; font-weight: 600; text-align: left; padding: 12px; font-size: 10pt; text-transform: uppercase; letter-spacing: 0.5px; }
+.items-table td { padding: 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+.items-table tr:hover { background-color: #f8fafc; }
+.item-total-val { font-weight: 600; text-align: right; color: #1e293b; padding-right: 10px; font-size: 11pt; }
+
+/* Buttons Style */
+.btn-row { margin: 15px 0; }
+.btn { padding: 8px 16px; font-size: 9.5pt; font-weight: 600; cursor: pointer; border: none; border-radius: 4px; transition: all 0.2s; display: inline-flex; align-items: center; }
+.btn-add { background-color: #e2e8f0; color: #334155; }
+.btn-add:hover { background-color: #cbd5e1; }
+.btn-delete { background-color: #fee2e2; color: #ef4444; padding: 6px 10px; font-size: 8.5pt; }
+.btn-delete:hover { background-color: #fca5a5; }
+
+/* Totals styling */
+.summary-wrapper { display: table; width: 100%; margin-top: 20px; }
+.summary-cell { display: table-cell; width: 50%; vertical-align: top; }
+.grand-total-box { background: #f1f5f9; border-radius: 6px; padding: 15px 20px; text-align: right; border-left: 5px solid #0056b3; }
+.grand-total-label { font-size: 11pt; color: #64748b; text-transform: uppercase; font-weight: 600; }
+.grand-total-amount { font-size: 22pt; font-weight: bold; color: #0f172a; margin-top: 5px; }
+
+/* Control Buttons (Bottom) */
+.control-bar { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+.btn-main { padding: 12px 28px; font-size: 11pt; font-weight: bold; color: white; border-radius: 6px; margin: 0 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.btn-print { background-color: #0056b3; }
+.btn-print:hover { background-color: #004085; transform: translateY(-1px); }
+.btn-download { background-color: #0ea5e9; } /* Ocean Blue Accent for Download */
+.btn-download:hover { background-color: #0284c7; transform: translateY(-1px); }
+.btn-save { background-color: #10b981; }
+.btn-save:hover { background-color: #059669; transform: translateY(-1px); }
+
+/* Print Mode Optimization (Regular system window.print) & PDF download optimization classes */
+@media print, .printing-pdf {
+    body { background-color: #fff !important; color: #000 !important; }
+    #animation-screen, .control-bar, .btn-row, .delete-col, .action-th { display: none !important; }
+    .invoice-box { box-shadow: none !important; padding: 0 !important; margin: 0 !important; border: none !important; }
+    .app-container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; visibility: visible !important; }
+    .input-field { border: none !important; background: transparent !important; padding: 2px 0 !important; appearance: none; -webkit-appearance: none; color: #000 !important; }
+    select.input-field { background-image: none !important; }
+    .details-grid { background: transparent !important; border: none !important; padding: 10px 0 !important; }
+    .section-title { border-bottom: 1px solid #000 !important; color: #000 !important; }
+    .items-table th { background-color: #f1f5f9 !important; color: #000 !important; border-bottom: 2px solid #000 !important; }
+    .items-table td { border-bottom: 1px solid #cbd5e1 !important; }
+    .grand-total-box { background: transparent !important; border-left: none !important; border-top: 2px solid #000 !important; padding: 10px 0 !important; }
+}
