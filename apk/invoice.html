@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices - Advance Computer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-doc-type="Invoice">
+
+    <div class="app-container">
+        <div class="top-nav">
+            <a href="index.html" class="back-link">← Back to Hub</a>
+            <span class="active-tag">INVOICE SYSTEM</span>
+        </div>
+
+        <div class="invoice-box" id="invoice-to-print">
+            
+            <div class="inside-search-bar">
+                <div class="search-input-wrapper">
+                    <input type="text" id="search-input" class="input-field" placeholder="Search saved invoices (e.g. 1001, Name)..." oninput="handleSearch()">
+                    <div id="search-results-dropdown" class="search-dropdown"></div>
+                </div>
+                <button class="btn btn-add" onclick="showHistoryModal()">📋 Invoice History</button>
+            </div>
+
+        
+        <!-- Header Section with Complete Business Details -->
+<table class="header-table">
+    <tr>
+        <td style="width: 70%;">
+            <h1 class="shop-title">Advance Computer</h1>
+            <p class="shop-subtitle">Complete IT Solutions</p>
+            <div class="shop-contact-details">
+                <p>📍 <strong>Address:</strong> Near Fubbara Chowk, In Front of <br>   Balaji Sweets, Above Punjab Hotel</p>
+                <p>✉️ <strong>Email:</strong> irfan7691@gmail.com</p>
+                <p>📞 <strong>Phone:</strong> +91 9179750833, +91 9713728214</p>
+            </div>
+        </td>
+        <td class="invoice-label" style="width: 30%; text-align: right; vertical-align: top;">
+            <!-- Badge Tab ke hisab se automatic change hoga -->
+            <span class="doc-badge">INVOICE</span> 
+        </td>
+    </tr>
+</table>
+            <div class="details-grid">
+                <div class="section-title">Invoice Details</div>
+                <table class="form-table">
+                    <tr>
+                        <td style="width: 15%;"><label>Date:</label></td>
+                        <td style="width: 35%;"><input type="date" id="bill-date" class="input-field"></td>
+                        <td style="width: 18%;"><label>Invoice No:</label></td>
+                        <td style="width: 32%;"><input type="text" id="invoice-num" class="input-field" readonly></td>
+                    </tr>
+                    <tr>
+                        <td><label>Customer Name:</label></td>
+                        <td><input type="text" id="cust-name" class="input-field" placeholder="Enter Full Name"></td>
+                        <td><label>Mobile Number:</label></td>
+                        <td><input type="tel" id="cust-phone" class="input-field" placeholder="10-digit Phone"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Address:</label></td>
+                        <td><input type="text" id="cust-address" class="input-field" placeholder="Customer Address"></td>
+                        <td><label>Payment Mode:</label></td>
+                        <td>
+                            <select id="payment-mode" class="input-field">
+                                <option value="Cash">Cash</option>
+                                <option value="Online">Online / UPI</option>
+                                <option value="Card">Credit/Debit Card</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <table class="items-table" id="bill-table">
+                <thead>
+                    <tr>
+                        <th style="width: 45%;">Item Description</th>
+                        <th style="width: 15%; text-align: right;">Qty</th>
+                        <th style="width: 18%; text-align: right;">Price (₹)</th>
+                        <th style="width: 17%; text-align: right;">Total (₹)</th>
+                        <th style="width: 5%; text-align: center;" class="action-th"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text" class="input-field item-desc" placeholder="Product Description"></td>
+                        <td><input type="number" class="input-field item-qty" value="1" min="0" style="text-align: right;" oninput="calculateTotal()"></td>
+                        <td><input type="number" class="input-field item-price" value="0" min="0" step="0.01" style="text-align: right;" oninput="calculateTotal()"></td>
+                        <td class="item-total-val">0.00</td>
+                        <td class="delete-col" style="text-align: center;"><button class="btn btn-delete" onclick="deleteRow(this)">✕</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="btn-row">
+                <button class="btn btn-add" onclick="addRow()">+ Add Item</button>
+            </div>
+
+            <div class="summary-wrapper">
+                <div class="summary-cell">
+                    <p style="font-size: 8.5pt; color: #64748b; line-height: 1.4;">
+                        * Subject to Jurisdiction of Chhatarpur Court.<br>
+                        * Warranty claims require presentation of original invoice.
+                    </p>
+                </div>
+                <div class="summary-cell">
+                    <div class="grand-total-box">
+                        <div class="grand-total-label">Grand Total</div>
+                        <div class="grand-total-amount">₹<span id="grand-total">0.00</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-bar">
+                <button class="btn btn-main btn-print" onclick="window.print()">Print Invoice</button>
+                <button class="btn btn-main btn-download" onclick="downloadPDF()">Download PDF</button>
+                <button class="btn btn-main btn-save" onclick="saveDocument()">Save Invoice Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="history-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Saved Invoices History</h2>
+                <button class="btn-close" onclick="closeHistoryModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Invoice No</th>
+                            <th>Customer Name</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="modal-overlay">
+        <div class="modal-content preview-content">
+            <div class="modal-header">
+                <h2>Invoice View & Print</h2>
+                <div>
+                    <button class="btn btn-add" onclick="openBillInEditor()">✏️ Load in Editor</button>
+                    <button class="btn btn-main btn-print" style="padding: 5px 12px; font-size:9pt;" onclick="printPreviewBill()">Print</button>
+                    <button class="btn-close" onclick="closePreviewModal()">✕</button>
+                </div>
+            </div>
+            <div class="modal-body" id="preview-bill-render"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advance Computer - Bill Book</title>
+    <title>Advance Computer - Billing Portal</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
@@ -20,98 +19,29 @@
         </div>
     </div>
 
-    <div class="app-container" id="app-container">
-        <div class="invoice-box" id="invoice-to-print">
-            
-            <table class="header-table">
-                <tr>
-                    <td>
-                        <h1 class="shop-title">Advance Computer</h1>
-                        <p class="shop-subtitle">Complete IT & Computer Solutions<br>Phone: +91 98765-43210 | Email: info@advancecomputer.com</p>
-                    </td>
-                    <td class="invoice-label">Invoice</td>
-                </tr>
-            </table>
-            
-            <div class="details-grid">
-                <div class="section-title">Invoice & Customer Information</div>
-                <table class="form-table">
-                    <tr>
-                        <td style="width: 15%;"><label for="bill-date">Date:</label></td>
-                        <td style="width: 35%;"><input type="date" id="bill-date" class="input-field"></td>
-                        <td style="width: 18%;"><label for="invoice-num">Invoice No:</label></td>
-                        <td style="width: 32%;"><input type="text" id="invoice-num" class="input-field" placeholder="AC-000000"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="cust-name">Customer Name:</label></td>
-                        <td><input type="text" id="cust-name" class="input-field" placeholder="Enter Full Name"></td>
-                        <td><label for="cust-phone">Mobile Number:</label></td>
-                        <td><input type="tel" id="cust-phone" class="input-field" placeholder="Enter 10-digit number"></td>
-                    </tr>
-                    <tr>
-                        <td><label for="cust-address">Address:</label></td>
-                        <td><input type="text" id="cust-address" class="input-field" placeholder="Enter Customer Address"></td>
-                        <td><label for="payment-mode">Payment Mode:</label></td>
-                        <td>
-                            <select id="payment-mode" class="input-field">
-                                <option value="Cash">Cash</option>
-                                <option value="Online (UPI/NetBanking)">Online (UPI/NetBanking)</option>
-                                <option value="Card">Credit / Debit Card</option>
-                            </select>
-                        </td>
-                    </tr>
-                </table>
+    <div class="portal-container" id="app-container">
+        <div class="portal-card">
+            <h1>Advance Computer</h1>
+            <p>Select Document Type to Proceed</p>
+            <div class="nav-buttons">
+                <a href="invoice.html" class="nav-btn btn-invoice">📄 Invoice Billing</a>
+                <a href="quotation.html" class="nav-btn btn-quotation">📋 Quotation / Estimate</a>
+                <a href="receipt.html" class="nav-btn btn-receipt">🧾 Payment Receipt</a>
             </div>
-            
-            <table class="items-table" id="bill-table">
-                <thead>
-                    <tr>
-                        <th style="width: 45%;">Item Description</th>
-                        <th style="width: 15%; text-align: right;">Qty</th>
-                        <th style="width: 18%; text-align: right;">Price (₹)</th>
-                        <th style="width: 17%; text-align: right;">Total (₹)</th>
-                        <th style="width: 5%; text-align: center;" class="action-th"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><input type="text" class="input-field item-desc" placeholder="e.g. Wireless Mouse"></td>
-                        <td><input type="number" class="input-field item-qty" value="1" min="0" style="text-align: right;" oninput="calculateTotal()"></td>
-                        <td><input type="number" class="input-field item-price" value="0" min="0" step="0.01" style="text-align: right;" oninput="calculateTotal()"></td>
-                        <td class="item-total-val">0.00</td>
-                        <td class="delete-col" style="text-align: center;"><button class="btn btn-delete" onclick="deleteRow(this)">✕</button></td>
-                    </tr>
-                </tbody>
-            </table>
-            
-            <div class="btn-row">
-                <button class="btn btn-add" onclick="addRow()">+ Add Item</button>
-            </div>
-            
-            <div class="summary-wrapper">
-                <div class="summary-cell">
-                    <p style="font-size: 8.5pt; color: #64748b; line-height: 1.4; margin-top: 10px;">
-                        * Thank you for doing business with Advance Computer.<br>
-                        * Warranty claims require presentation of original invoice.
-                    </p>
-                </div>
-                <div class="summary-cell">
-                    <div class="grand-total-box">
-                        <div class="grand-total-label">Grand Total</div>
-                        <div class="grand-total-amount">₹<span id="grand-total">0.00</span></div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="control-bar">
-                <button class="btn btn-main btn-print" onclick="window.print()">Print Invoice</button>
-                <button class="btn btn-main btn-download" onclick="downloadPDF()">Download PDF</button>
-                <button class="btn btn-main btn-save" onclick="saveInvoice()">Save Invoice Data</button>
-            </div>
-            
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const tl = gsap.timeline();
+            tl.to(".animate-text", { opacity: 1, y: -10, duration: 0.8, ease: "power2.out" })
+              .to(".animate-subtext", { opacity: 1, y: -5, duration: 0.6, ease: "power2.out" }, "-=0.3")
+              .to(".loading-bar-container", { opacity: 1, duration: 0.4 })
+              .to(".loading-bar", { width: "100%", duration: 1.2, ease: "power1.inOut" })
+              .to("#animation-screen", { opacity: 0, duration: 0.5 })
+              .set("#animation-screen", { display: "none" })
+              .set("#app-container", { visibility: "visible" });
+        });
+    </script>
 </body>
 </html>
