@@ -73,18 +73,32 @@ function deleteRow(button) {
     }
 }
 
+// Subtotal + 9% CGST + 9% SGST Calculation
 function calculateTotal() {
     const rows = document.querySelectorAll("#bill-table tbody tr");
-    let grandTotal = 0;
+    let subtotal = 0;
 
     rows.forEach(row => {
         const qty = parseFloat(row.querySelector(".item-qty").value) || 0;
         const price = parseFloat(row.querySelector(".item-price").value) || 0;
         const total = qty * price;
         row.querySelector(".item-total-val").innerText = total.toFixed(2);
-        grandTotal += total;
+        subtotal += total;
     });
 
+    const cgst = subtotal * 0.09;
+    const sgst = subtotal * 0.09;
+    const grandTotal = subtotal + cgst + sgst;
+
+    if (document.getElementById("sub-total")) {
+        document.getElementById("sub-total").innerText = subtotal.toFixed(2);
+    }
+    if (document.getElementById("cgst-amt")) {
+        document.getElementById("cgst-amt").innerText = cgst.toFixed(2);
+    }
+    if (document.getElementById("sgst-amt")) {
+        document.getElementById("sgst-amt").innerText = sgst.toFixed(2);
+    }
     document.getElementById("grand-total").innerText = grandTotal.toFixed(2);
 }
 
@@ -105,6 +119,11 @@ function saveDocument() {
         return;
     }
 
+    const subtotal = parseFloat(document.getElementById("sub-total")?.innerText || 0);
+    const cgst = parseFloat(document.getElementById("cgst-amt")?.innerText || 0);
+    const sgst = parseFloat(document.getElementById("sgst-amt")?.innerText || 0);
+    const grandTotal = document.getElementById("grand-total").innerText;
+
     const docData = {
         docType: currentDocType,
         invoiceNum: document.getElementById('invoice-num').value.trim(),
@@ -113,7 +132,10 @@ function saveDocument() {
         customerPhone: document.getElementById('cust-phone').value.trim(),
         customerAddress: document.getElementById('cust-address').value.trim(),
         paymentMode: document.getElementById('payment-mode').value,
-        grandTotal: document.getElementById('grand-total').innerText,
+        subtotal: subtotal.toFixed(2),
+        cgst: cgst.toFixed(2),
+        sgst: sgst.toFixed(2),
+        grandTotal: grandTotal,
         items: items
     };
 
@@ -129,7 +151,6 @@ function saveDocument() {
     localStorage.setItem(storageKey, JSON.stringify(savedDocs));
     alert(`${currentDocType} #${docData.invoiceNum} Successfully Saved!`);
     
-    // Auto reset and Increment to Next Invoice Number
     resetForm();
 }
 
@@ -177,6 +198,10 @@ function previewBill(invoiceNum) {
         </tr>
     `).join('');
 
+    const subtotal = doc.subtotal || doc.grandTotal;
+    const cgst = doc.cgst || (subtotal * 0.09).toFixed(2);
+    const sgst = doc.sgst || (subtotal * 0.09).toFixed(2);
+
     document.getElementById('preview-bill-render').innerHTML = `
         <div style="padding: 20px; border: 1px solid #ccc; background:#fff;" id="printable-preview-area">
             <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0056b3; padding-bottom:10px;">
@@ -216,12 +241,17 @@ function previewBill(invoiceNum) {
                 <tbody>${itemsHtml}</tbody>
             </table>
 
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end;">
                 <p style="font-size:8pt; color:#666; margin:0;">
                     * Subject to Jurisdiction of Chhatarpur Court.<br>
                     * Warranty claims require presentation of original invoice.
                 </p>
-                <div style="font-size:13pt; font-weight:bold; color:#0056b3;">Grand Total: ₹${doc.grandTotal}</div>
+                <div style="text-align:right; font-size:9.5pt; line-height:1.6;">
+                    <div>Subtotal: ₹${subtotal}</div>
+                    <div>CGST (9%): ₹${cgst}</div>
+                    <div>SGST (9%): ₹${sgst}</div>
+                    <div style="font-size:13pt; font-weight:bold; color:#0056b3; margin-top:4px;">Grand Total: ₹${doc.grandTotal}</div>
+                </div>
             </div>
         </div>
     `;

@@ -98,22 +98,27 @@
             <div class="btn-row">
                 <button class="btn btn-add" onclick="addRow()">+ Add Item</button>
             </div>
-
-            <div class="summary-wrapper">
-                <div class="summary-cell">
-                    <p style="font-size: 8.5pt; color: #64748b; line-height: 1.4;">
-                        * Subject to Jurisdiction of Chhatarpur Court.<br>
-                        * Warranty claims require presentation of original invoice.
-                    </p>
-                </div>
-                <div class="summary-cell">
-                    <div class="grand-total-box">
-                        <div class="grand-total-label">Grand Total</div>
-                        <div class="grand-total-amount">₹<span id="grand-total">0.00</span></div>
-                    </div>
-                </div>
-            </div>
-
+<!-- Final GST Summary Block -->
+<div class="summary-wrapper" style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 15px;">
+    <div class="summary-cell">
+        <p style="font-size: 8.5pt; color: #64748b; line-height: 1.4; margin: 0;">
+            * Subject to Jurisdiction of Chhatarpur Court.<br>
+            * Warranty claims require presentation of original invoice.
+        </p>
+    </div>
+    <div class="summary-cell" style="text-align: right;">
+        <div style="font-size: 9.5pt; color: #334155; line-height: 1.6; margin-bottom: 6px;">
+            Subtotal: ₹<span id="sub-total">0.00</span><br>
+            CGST (9%): ₹<span id="cgst-amt">0.00</span><br>
+            SGST (9%): ₹<span id="sgst-amt">0.00</span>
+        </div>
+        <div class="grand-total-box" style="border-top: 2px solid #0056b3; padding-top: 4px;">
+            <div class="grand-total-label" style="font-size: 9pt; color: #64748b; font-weight: bold;">Grand Total (Incl. GST)</div>
+            <div class="grand-total-amount" style="font-size: 16pt; color: #0056b3; font-weight: bold;">₹<span id="grand-total">0.00</span></div>
+        </div>
+    </div>
+</div>
+            
             <div class="control-bar">
                 <button class="btn btn-main btn-print" onclick="window.print()">Print Invoice</button>
                 <button class="btn btn-main btn-download" onclick="downloadPDF()">Download PDF</button>
